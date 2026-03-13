@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Mapa de Procesos – ISO 9001 · 9:16</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --navy:#0b1829;
+  --teal:#0d9488;--teal2:#14b8a6;--tealg:#5eead4;
+  --blue:#3b82f6;--purple:#8b5cf6;
+  --white:#eef4ff;--muted:#7da4c0;--dim:#3d5a75;
+  --dur:550ms;
+}
+html,body{
+  width:1080px;height:1920px;
+  overflow:hidden;
+  background:var(--navy);
+  font-family:'Sora',sans-serif;
+  color:var(--white);
+  user-select:none;
+}
+body::before{
+  content:'';position:fixed;inset:0;
+  background:
+    radial-gradient(ellipse 90% 45% at 50% 5%, rgba(13,148,136,.11) 0%,transparent 65%),
+    radial-gradient(ellipse 60% 40% at 15% 95%, rgba(59,130,246,.07) 0%,transparent 60%);
+  pointer-events:none;z-index:0;
+}
+body::after{
+  content:'';position:fixed;inset:0;
+  background-image:radial-gradient(rgba(13,148,136,.1) 1px,transparent 1px);
+  background-size:42px 42px;
+  pointer-events:none;z-index:0;
+}
+
+/* ── SCREENS ── */
+.screen{
+  position:absolute;inset:0;z-index:1;
+  display:flex;flex-direction:column;
+  opacity:0;pointer-events:none;
+  transition:opacity .5s ease;
+}
+.screen.active{opacity:1;pointer-events:all;}
+
+/* ── TOPBAR ── */
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:58px 56px 0;flex-shrink:0;
+}
+.tb-tag{
+  font-family:'JetBrains Mono',monospace;
+  font-size:21px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--teal2);font-weight:600;
+}
+.tb-prog{
+  font-family:'JetBrains Mono',monospace;
+  font-size:19px;color:var(--dim);
+}
+.tb-prog strong{color:var(--teal2);}
+
+/* ── SECTION HEADING ── */
+.sec-head{padding:26px 56px 0;flex-shrink:0;}
+.sec-head h2{font-size:50px;font-weight:800;letter-spacing:-.5px;line-height:1.15;}
+.sec-head h2 em{font-style:normal;color:var(--tealg);}
+.sec-head p{font-size:22px;color:var(--muted);margin-top:8px;font-weight:300;}
+
+/* ── HINT ── */
+.hint{
+  position:fixed;bottom:48px;left:50%;transform:translateX(-50%);
+  font-size:19px;color:var(--dim);letter-spacing:2px;
+  display:flex;align-items:center;gap:10px;z-index:99;
+  transition:opacity .4s;
+}
+.hint kbd{
+  border:1px solid rgba(13,148,136,.28);border-radius:6px;
+  padding:3px 13px;font-family:'JetBrains Mono',monospace;
+  font-size:17px;color:var(--teal2);background:rgba(13,148,136,.07);
+}
+.hint.gone{opacity:0;pointer-events:none;}
+
+/* ── ANIM HELPERS ── */
+.fu{opacity:0;transform:translateY(20px);transition:opacity var(--dur) ease,transform var(--dur) ease;}
+.fu.v{opacity:1;transform:none;}
+.fd{opacity:0;transition:opacity var(--dur) ease;}
+.fd.v{opacity:1;}
+
+/* ════════════════════════════════════════
+   S0 – PORTADA
+════════════════════════════════════════ */
+#s0{justify-content:center;align-items:center;gap:30px;}
+.cv-badge{
+  background:var(--teal);border-radius:10px;
+  padding:11px 30px;font-size:19px;font-weight:700;
+  color:#fff;letter-spacing:3px;
+  font-family:'JetBrains Mono',monospace;
+}
+.cv-title{
+  font-size:108px;font-weight:800;letter-spacing:-3px;
+  line-height:.95;text-align:center;
+  background:linear-gradient(125deg,var(--white) 35%,var(--tealg));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.cv-sub{
+  font-size:27px;color:var(--muted);font-weight:300;
+  text-align:center;max-width:820px;line-height:1.55;
+}
+.cv-topics{
+  display:flex;flex-direction:column;gap:12px;width:860px;
+}
+.cv-topic{
+  display:flex;align-items:center;gap:16px;
+  font-size:22px;color:var(--muted);
+}
+.cv-topic-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--teal2);flex-shrink:0;
+}
+
+/* ════════════════════════════════════════
+   S1 – DEFINICIÓN
+════════════════════════════════════════ */
+#s1{flex-direction:column;}
+.def-body{
+  flex:1;display:flex;flex-direction:column;
+  padding:30px 56px 80px;gap:26px;justify-content:center;
+}
+.def-card{
+  background:rgba(255,255,255,.035);
+  border:1px solid rgba(13,148,136,.22);
+  border-left:4px solid var(--teal);
+  border-radius:16px;padding:30px 34px;
+  font-size:27px;line-height:1.7;color:var(--white);
+}
+.def-card strong{color:var(--tealg);}
+.def-chips{display:flex;flex-direction:column;gap:16px;}
+.def-chip{
+  border-radius:14px;padding:24px 26px;
+  display:flex;align-items:flex-start;gap:18px;
+}
+.chip-no{background:rgba(239,68,68,.07);border:1px solid rgba(239,68,68,.18);}
+.chip-si{background:rgba(13,148,136,.07);border:1px solid rgba(13,148,136,.22);}
+.chip-mark{
+  width:34px;height:34px;border-radius:8px;flex-shrink:0;margin-top:3px;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:17px;
+}
+.cm-no{background:rgba(239,68,68,.14);color:#fca5a5;border:1px solid rgba(239,68,68,.22);}
+.cm-si{background:rgba(13,148,136,.14);color:var(--tealg);border:1px solid rgba(13,148,136,.28);}
+.chip-text{display:flex;flex-direction:column;gap:7px;}
+.chip-title{font-size:23px;font-weight:700;}
+.chip-no .chip-title{color:#fca5a5;}
+.chip-si .chip-title{color:var(--tealg);}
+.chip-desc{font-size:19px;color:var(--muted);line-height:1.5;}
+
+/* ════════════════════════════════════════
+   S2 – MAPA DE PROCESOS (diagrama)
+════════════════════════════════════════ */
+#s2{flex-direction:column;}
+.map-wrap{
+  flex:1;display:flex;flex-direction:column;
+  padding:20px 48px 70px;gap:0;
+  justify-content:center;
+}
+
+/* nivel label + fila */
+.nivel-label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:17px;letter-spacing:2px;text-transform:uppercase;
+  font-weight:700;padding-left:4px;margin-bottom:10px;
+}
+.nl-s{color:#93c5fd;}
+.nl-m{color:var(--tealg);}
+.nl-a{color:#c4b5fd;}
+
+/* fila horizontal de bloques */
+.nivel-row{
+  display:flex;align-items:stretch;gap:10px;
+  width:100%;
+}
+
+/* bloque de proceso */
+.bloque{
+  flex:1;border-radius:12px;
+  padding:18px 16px 16px;
+  border:1px solid rgba(255,255,255,.06);
+  background:rgba(255,255,255,.03);
+  display:flex;flex-direction:column;gap:6px;
+  position:relative;overflow:hidden;
+  min-height:110px;
+}
+.bloque::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(145deg,rgba(255,255,255,.03) 0%,transparent 60%);
+  pointer-events:none;
+}
+.bloque-top{
+  position:absolute;top:0;left:0;right:0;height:3px;border-radius:12px 12px 0 0;
+}
+.bt-s{background:#3b82f6;}
+.bt-m{background:var(--teal);}
+.bt-a{background:#8b5cf6;}
+
+.bloque-sig{
+  font-family:'JetBrains Mono',monospace;
+  font-size:13px;font-weight:700;letter-spacing:1px;
+  margin-top:4px;
+}
+.bs-s{color:#93c5fd;}
+.bs-m{color:var(--tealg);}
+.bs-a{color:#c4b5fd;}
+
+.bloque-nm{font-size:15px;font-weight:700;color:var(--white);line-height:1.25;}
+.bloque-ds{font-size:13px;color:var(--muted);line-height:1.45;margin-top:2px;}
+
+/* pequeña flecha horizontal entre bloques */
+.h-arr{
+  flex-shrink:0;display:flex;align-items:center;
+  color:rgba(13,148,136,.5);
+}
+.h-arr svg{width:16px;height:16px;}
+
+/* flecha vertical entre niveles */
+.v-arr{
+  display:flex;justify-content:center;align-items:center;
+  height:36px;flex-shrink:0;width:100%;
+}
+.v-arr svg{height:36px;width:60px;}
+
+/* caja cliente */
+.caja-cliente{
+  border-radius:12px;padding:14px 16px;
+  border:1.5px dashed rgba(13,148,136,.28);
+  background:rgba(13,148,136,.04);
+  display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:6px;text-align:center;
+  min-height:110px;flex:0 0 108px;
+}
+.cc-label{font-size:14px;font-weight:600;color:var(--tealg);line-height:1.35;}
+.cc-sub{font-size:12px;color:var(--dim);}
+
+/* ════════════════════════════════════════
+   S3 – ELABORACIÓN
+════════════════════════════════════════ */
+#s3{flex-direction:column;}
+.elab-body{
+  flex:1;display:flex;flex-direction:column;
+  padding:26px 56px 80px;gap:20px;justify-content:center;
+}
+.paso{
+  display:flex;align-items:flex-start;gap:22px;
+}
+.paso-num{
+  width:58px;height:58px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--teal),var(--teal2));
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;font-weight:800;color:#fff;
+  box-shadow:0 0 22px rgba(13,148,136,.32);
+}
+.paso-body{display:flex;flex-direction:column;gap:5px;padding-top:7px;}
+.paso-title{font-size:25px;font-weight:700;color:var(--white);}
+.paso-desc{font-size:19px;color:var(--muted);line-height:1.55;}
+
+.elab-nota{
+  background:rgba(13,148,136,.06);
+  border:1px solid rgba(13,148,136,.18);
+  border-radius:12px;padding:22px 26px;
+  font-size:21px;color:var(--muted);line-height:1.6;
+  margin-top:4px;
+}
+.elab-nota strong{color:var(--tealg);}
+
+/* ════════════════════════════════════════
+   S4 – RETOS
+════════════════════════════════════════ */
+#s4{flex-direction:column;}
+.retos-body{
+  flex:1;display:flex;flex-direction:column;
+  padding:26px 56px 80px;gap:22px;justify-content:center;
+}
+.reto{
+  border-radius:14px;padding:30px 28px;
+  background:rgba(255,255,255,.03);
+  border:1px solid rgba(255,255,255,.06);
+  display:flex;align-items:flex-start;gap:22px;
+}
+.reto-num{
+  font-family:'JetBrains Mono',monospace;
+  width:52px;height:52px;border-radius:10px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:700;letter-spacing:1px;
+  color:var(--muted);background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.09);
+}
+.reto-body{display:flex;flex-direction:column;gap:8px;}
+.reto-title{font-size:26px;font-weight:700;color:var(--white);}
+.reto-desc{font-size:20px;color:var(--muted);line-height:1.6;}
+.reto-desc strong{color:var(--tealg);}
+
+/* ════════════════════════════════════════
+   S5 – CIERRE
+════════════════════════════════════════ */
+#s5{justify-content:center;align-items:center;gap:36px;}
+.cl-tag{
+  font-family:'JetBrains Mono',monospace;
+  font-size:19px;letter-spacing:4px;text-transform:uppercase;color:var(--teal2);
+}
+.cl-title{
+  font-size:60px;font-weight:800;letter-spacing:-.5px;
+  line-height:1.2;text-align:center;max-width:900px;
+}
+.cl-title em{font-style:normal;color:var(--tealg);}
+.cl-pills{display:flex;flex-direction:column;gap:14px;width:100%;padding:0 56px;}
+.cl-pill{
+  border-radius:50px;padding:19px 36px;
+  font-size:25px;font-weight:700;text-align:center;
+}
+.cp1{background:rgba(59,130,246,.13);border:1px solid rgba(59,130,246,.28);color:#93c5fd;}
+.cp2{background:rgba(13,148,136,.13);border:1px solid rgba(13,148,136,.28);color:var(--tealg);}
+.cp3{background:rgba(139,92,246,.13);border:1px solid rgba(139,92,246,.28);color:#c4b5fd;}
+.cl-quote{
+  font-size:25px;font-style:italic;color:var(--muted);
+  border-left:4px solid var(--teal);padding-left:26px;
+  line-height:1.7;margin:0 56px;
+}
+.cl-quote strong{color:var(--tealg);font-style:normal;}
+</style>
+</head>
+<body>
+
+<div class="hint" id="hint"><kbd>SPACE</kbd> o <kbd>CLICK</kbd> para avanzar</div>
+
+<!-- ══ S0: PORTADA ══════════════════════════════════════════════════ -->
+<div class="screen" id="s0">
+  <div class="cv-badge fu" id="c0">ISO 9001</div>
+  <div class="cv-title fu" id="c1">Mapa de<br>Procesos</div>
+  <div class="cv-sub fu" id="c2">Una herramienta de gestión para visualizar cómo opera la organización como sistema</div>
+  <div class="cv-topics fu" id="c3">
+    <div class="cv-topic"><div class="cv-topic-dot"></div>Definición</div>
+    <div class="cv-topic"><div class="cv-topic-dot"></div>Componentes</div>
+    <div class="cv-topic"><div class="cv-topic-dot"></div>Cómo se elabora</div>
+    <div class="cv-topic"><div class="cv-topic-dot"></div>Retos y consideraciones</div>
+  </div>
+</div>
+
+<!-- ══ S1: DEFINICIÓN ═══════════════════════════════════════════════ -->
+<div class="screen" id="s1">
+  <div class="topbar">
+    <span class="tb-tag">01 · Definición</span>
+    <span class="tb-prog">sección <strong>1</strong> / 4</span>
+  </div>
+  <div class="sec-head">
+    <h2 class="fu" id="d0">¿Qué es un <em>Mapa de Procesos?</em></h2>
+  </div>
+  <div class="def-body">
+    <div class="def-card fu" id="d1">
+      Representación <strong>visual</strong> de todos los procesos de una organización, sus interrelaciones y el flujo desde las <strong>necesidades del cliente</strong> hasta la entrega del producto o servicio.<br><br>
+      La <strong>ISO 9001</strong> exige documentar y gestionar estos procesos como requisito del sistema de gestión de calidad.
+    </div>
+    <div class="def-chips">
+      <div class="def-chip chip-no fu" id="d2">
+        <div class="chip-mark cm-no">—</div>
+        <div class="chip-text">
+          <span class="chip-title">No es un organigrama</span>
+          <span class="chip-desc">No muestra jerarquías de personas ni quién manda en la empresa.</span>
+        </div>
+      </div>
+      <div class="def-chip chip-si fu" id="d3">
+        <div class="chip-mark cm-si">+</div>
+        <div class="chip-text">
+          <span class="chip-title">Muestra qué hace y cómo lo hace</span>
+          <span class="chip-desc">Representa la organización como un sistema de procesos conectados orientados al cliente.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ S2: MAPA PROGRESIVO ══════════════════════════════════════════ -->
+<div class="screen" id="s2">
+  <div class="topbar">
+    <span class="tb-tag">02 · Componentes</span>
+    <span class="tb-prog">sección <strong>2</strong> / 4</span>
+  </div>
+  <div class="sec-head">
+    <h2 class="fu" id="m0">Estructura del <em>mapa</em></h2>
+    <p class="fu" id="m0b">3 niveles interconectados</p>
+  </div>
+
+  <div class="map-wrap">
+
+    <!-- NIVEL ESTRATÉGICO -->
+    <div class="nivel-label nl-s fu" id="m-ls">Estratégicos — ¿Hacia dónde vamos?</div>
+    <div class="nivel-row">
+      <div class="bloque fu" id="m-pe1">
+        <div class="bloque-top bt-s"></div>
+        <span class="bloque-sig bs-s">PE</span>
+        <span class="bloque-nm">Planificación Estratégica</span>
+        <span class="bloque-ds">Define objetivos y dirección.</span>
+      </div>
+      <div class="h-arr fd" id="m-hs1">
+        <svg viewBox="0 0 16 16" fill="none"><path d="M2 8h10M9 5l3 3-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="bloque fu" id="m-pe2">
+        <div class="bloque-top bt-s"></div>
+        <span class="bloque-sig bs-s">GC</span>
+        <span class="bloque-nm">Gestión de Calidad</span>
+        <span class="bloque-ds">Políticas y estándares ISO 9001.</span>
+      </div>
+      <div class="h-arr fd" id="m-hs2">
+        <svg viewBox="0 0 16 16" fill="none"><path d="M2 8h10M9 5l3 3-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="bloque fu" id="m-pe3">
+        <div class="bloque-top bt-s"></div>
+        <span class="bloque-sig bs-s">RD</span>
+        <span class="bloque-nm">Revisión por Dirección</span>
+        <span class="bloque-ds">Evaluación y mejora continua.</span>
+      </div>
+    </div>
+
+    <!-- FLECHA S → M -->
+    <div class="v-arr fd" id="m-vsm">
+      <svg viewBox="0 0 60 36" fill="none">
+        <line x1="30" y1="2" x2="30" y2="26" stroke="#0d9488" stroke-width="1.8" stroke-dasharray="5 3"/>
+        <polygon points="24,22 36,22 30,32" fill="#0d9488"/>
+      </svg>
+    </div>
+
+    <!-- NIVEL MISIONAL -->
+    <div class="nivel-label nl-m fu" id="m-lm">Misionales — ¿Qué hacemos para el cliente?</div>
+    <div class="nivel-row">
+      <div class="caja-cliente fu" id="m-cin">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5eead4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        <span class="cc-label">Necesidades del cliente</span>
+        <span class="cc-sub">entrada</span>
+      </div>
+      <div class="h-arr fd" id="m-hci">
+        <svg viewBox="0 0 16 16" fill="none"><path d="M2 8h10M9 5l3 3-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="bloque fu" id="m-pm1">
+        <div class="bloque-top bt-m"></div>
+        <span class="bloque-sig bs-m">DD</span>
+        <span class="bloque-nm">Diseño y Desarrollo</span>
+        <span class="bloque-ds">Convierte necesidades en especificaciones.</span>
+      </div>
+      <div class="h-arr fd" id="m-hm1">
+        <svg viewBox="0 0 16 16" fill="none"><path d="M2 8h10M9 5l3 3-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="bloque fu" id="m-pm2">
+        <div class="bloque-top bt-m"></div>
+        <span class="bloque-sig bs-m">PS</span>
+        <span class="bloque-nm">Producción / Servicio</span>
+        <span class="bloque-ds">Elabora el producto o servicio.</span>
+      </div>
+      <div class="h-arr fd" id="m-hm2">
+        <svg viewBox="0 0 16 16" fill="none"><path d="M2 8h10M9 5l3 3-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="bloque fu" id="m-pm3">
+        <div class="bloque-top bt-m"></div>
+        <span class="bloque-sig bs-m">VE</span>
+        <span class="bloque-nm">Ventas y Entrega</span>
+        <span class="bloque-ds">Gestiona relación y entrega final.</span>
+      </div>
+      <div class="h-arr fd" id="m-hco">
+        <svg viewBox="0 0 16 16" fill="none"><path d="M2 8h10M9 5l3 3-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="caja-cliente fu" id="m-cout">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5eead4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="10" x2="9.01" y2="10" stroke-width="3"/><line x1="15" y1="10" x2="15.01" y2="10" stroke-width="3"/></svg>
+        <span class="cc-label">Satisfacción del cliente</span>
+        <span class="cc-sub">retroalimenta</span>
+      </div>
+    </div>
+
+    <!-- FLECHA M → A -->
+    <div class="v-arr fd" id="m-vma">
+      <svg viewBox="0 0 60 36" fill="none">
+        <line x1="30" y1="2" x2="30" y2="26" stroke="#0d9488" stroke-width="1.8" stroke-dasharray="5 3"/>
+        <polygon points="24,22 36,22 30,32" fill="#0d9488"/>
+      </svg>
+    </div>
+
+    <!-- NIVEL APOYO -->
+    <div class="nivel-label nl-a fu" id="m-la">Apoyo — ¿Qué necesitamos para funcionar?</div>
+    <div class="nivel-row">
+      <div class="bloque fu" id="m-pa1">
+        <div class="bloque-top bt-a"></div>
+        <span class="bloque-sig bs-a">RH</span>
+        <span class="bloque-nm">Recursos Humanos</span>
+        <span class="bloque-ds">Talento y formación.</span>
+      </div>
+      <div class="h-arr fd" id="m-ha1">
+        <svg viewBox="0 0 16 16" fill="none"><path d="M2 8h10M9 5l3 3-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="bloque fu" id="m-pa2">
+        <div class="bloque-top bt-a"></div>
+        <span class="bloque-sig bs-a">IT</span>
+        <span class="bloque-nm">Tecnología e IT</span>
+        <span class="bloque-ds">Infraestructura y sistemas.</span>
+      </div>
+      <div class="h-arr fd" id="m-ha2">
+        <svg viewBox="0 0 16 16" fill="none"><path d="M2 8h10M9 5l3 3-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="bloque fu" id="m-pa3">
+        <div class="bloque-top bt-a"></div>
+        <span class="bloque-sig bs-a">CF</span>
+        <span class="bloque-nm">Contabilidad y Finanzas</span>
+        <span class="bloque-ds">Control económico.</span>
+      </div>
+      <div class="h-arr fd" id="m-ha3">
+        <svg viewBox="0 0 16 16" fill="none"><path d="M2 8h10M9 5l3 3-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="bloque fu" id="m-pa4">
+        <div class="bloque-top bt-a"></div>
+        <span class="bloque-sig bs-a">MT</span>
+        <span class="bloque-nm">Mantenimiento</span>
+        <span class="bloque-ds">Operatividad de equipos.</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ S3: ELABORACIÓN ══════════════════════════════════════════════ -->
+<div class="screen" id="s3">
+  <div class="topbar">
+    <span class="tb-tag">03 · Elaboración</span>
+    <span class="tb-prog">sección <strong>3</strong> / 4</span>
+  </div>
+  <div class="sec-head">
+    <h2 class="fu" id="e0">¿Cómo se <em>construye</em>?</h2>
+    <p class="fu" id="e0b">5 pasos para armar el mapa</p>
+  </div>
+  <div class="elab-body">
+    <div class="paso fu" id="e1">
+      <div class="paso-num">1</div>
+      <div class="paso-body">
+        <span class="paso-title">Identificar</span>
+        <span class="paso-desc">Levantar un inventario de todos los procesos de la organización.</span>
+      </div>
+    </div>
+    <div class="paso fu" id="e2">
+      <div class="paso-num">2</div>
+      <div class="paso-body">
+        <span class="paso-title">Clasificar</span>
+        <span class="paso-desc">Agrupar cada proceso en su categoría: estratégico, misional o de apoyo.</span>
+      </div>
+    </div>
+    <div class="paso fu" id="e3">
+      <div class="paso-num">3</div>
+      <div class="paso-body">
+        <span class="paso-title">Entradas y salidas</span>
+        <span class="paso-desc">Definir qué recibe y qué produce cada proceso.</span>
+      </div>
+    </div>
+    <div class="paso fu" id="e4">
+      <div class="paso-num">4</div>
+      <div class="paso-body">
+        <span class="paso-title">Interrelaciones</span>
+        <span class="paso-desc">Conectar los procesos entre sí. Esto convierte la lista en un mapa real.</span>
+      </div>
+    </div>
+    <div class="paso fu" id="e5">
+      <div class="paso-num">5</div>
+      <div class="paso-body">
+        <span class="paso-title">Representar</span>
+        <span class="paso-desc">Crear el diagrama visual con flechas y colores comprensibles para toda la organización.</span>
+      </div>
+    </div>
+    <div class="elab-nota fu" id="e6">
+      El paso más crítico es el <strong>4 — Interrelaciones</strong>: sin conectar los procesos entre sí, solo tienes una lista.
+    </div>
+  </div>
+</div>
+
+<!-- ══ S4: RETOS ════════════════════════════════════════════════════ -->
+<div class="screen" id="s4">
+  <div class="topbar">
+    <span class="tb-tag">04 · Retos</span>
+    <span class="tb-prog">sección <strong>4</strong> / 4</span>
+  </div>
+  <div class="sec-head">
+    <h2 class="fu" id="r0">Retos y <em>consideraciones</em></h2>
+  </div>
+  <div class="retos-body">
+    <div class="reto fu" id="r1">
+      <div class="reto-num">R1</div>
+      <div class="reto-body">
+        <span class="reto-title">Resistencia al cambio</span>
+        <span class="reto-desc">Los equipos no siempre ven el valor de documentar lo que ya hacen. La clave es <strong>involucrarlos desde el inicio</strong>, no imponerles el mapa desde afuera.</span>
+      </div>
+    </div>
+    <div class="reto fu" id="r2">
+      <div class="reto-num">R2</div>
+      <div class="reto-body">
+        <span class="reto-title">Nivel de detalle</span>
+        <span class="reto-desc">Un mapa demasiado general no sirve, pero uno demasiado detallado se vuelve inmanejable. Hay que encontrar el <strong>equilibrio correcto</strong> según el tamaño y complejidad de la organización.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ S5: CIERRE ═══════════════════════════════════════════════════ -->
+<div class="screen" id="s5">
+  <div class="cl-tag fu" id="cl0">Conclusión</div>
+  <div class="cl-title fu" id="cl1">Más que un requisito<br>de la <em>ISO 9001</em></div>
+  <div class="cl-pills fu" id="cl2">
+    <div class="cl-pill cp1">Claridad</div>
+    <div class="cl-pill cp2">Alineación</div>
+    <div class="cl-pill cp3">Mejora continua</div>
+  </div>
+  <div class="cl-quote fu" id="cl3">
+    Cuando entiendes cómo fluyen tus procesos, puedes gestionarlos.<br>
+    <strong>Cuando los gestionas, puedes mejorarlos.</strong>
+  </div>
+</div>
+
+<script>
+const steps = [
+  // 0 — Portada
+  { screen:'s0', show:['c0','c1','c2','c3'] },
+
+  // 1 — Definición: título
+  { screen:'s1', show:['d0'] },
+  // 2 — Definición: card + chips
+  { screen:null,  show:['d1','d2','d3'] },
+
+  // 3 — Mapa: encabezado + estratégicos fila
+  { screen:'s2', show:['m0','m0b','m-ls','m-pe1'] },
+  // 4 — Mapa: resto estratégicos
+  { screen:null,  show:['m-hs1','m-pe2','m-hs2','m-pe3'] },
+  // 5 — Mapa: flecha + label misional + cliente entrada + primer misional
+  { screen:null,  show:['m-vsm','m-lm','m-cin','m-hci','m-pm1'] },
+  // 6 — Mapa: resto misionales + cliente salida
+  { screen:null,  show:['m-hm1','m-pm2','m-hm2','m-pm3','m-hco','m-cout'] },
+  // 7 — Mapa: flecha + apoyo completo
+  { screen:null,  show:['m-vma','m-la','m-pa1','m-ha1','m-pa2','m-ha2','m-pa3','m-ha3','m-pa4'] },
+
+  // 8 — Elaboración: título + pasos 1-2
+  { screen:'s3', show:['e0','e0b','e1','e2'] },
+  // 9 — Elaboración: pasos 3-4-5 + nota
+  { screen:null,  show:['e3','e4','e5','e6'] },
+
+  // 10 — Retos: título + R1
+  { screen:'s4', show:['r0','r1'] },
+  // 11 — Retos: R2
+  { screen:null,  show:['r2'] },
+
+  // 12 — Cierre
+  { screen:'s5', show:['cl0','cl1','cl2','cl3'] },
+];
+
+let cur = -1, activeScreen = null;
+
+function vis(id, delay){
+  const el = document.getElementById(id);
+  if(!el) return;
+  setTimeout(()=>el.classList.add('v'), delay);
+}
+
+function advance(){
+  cur++;
+  if(cur >= steps.length) return;
+  const step = steps[cur];
+  if(step.screen){
+    if(activeScreen) document.getElementById(activeScreen).classList.remove('active');
+    document.getElementById(step.screen).classList.add('active');
+    activeScreen = step.screen;
+  }
+  step.show.forEach((id,i) => vis(id, i*75));
+  if(cur === steps.length-1) document.getElementById('hint').classList.add('gone');
+}
+
+document.addEventListener('keydown', e=>{
+  if(['Space','ArrowRight','Enter'].includes(e.code)){ e.preventDefault(); advance(); }
+});
+document.addEventListener('click', ()=>advance());
+window.addEventListener('load', ()=>setTimeout(advance, 350));
+</script>
+</body>
+</html>
