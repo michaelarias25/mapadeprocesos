@@ -21,7 +21,7 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
   background-size:44px 44px;}
 body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
   background:radial-gradient(ellipse 80% 40% at 50% -5%,rgba(13,148,136,.09) 0%,transparent 60%);}
-.wrapper{position:relative;z-index:1;max-width:1140px;margin:0 auto;padding:48px 20px 100px;}
+.wrapper{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:48px 20px 100px;}
 
 /* header */
 header{margin-bottom:40px;}
@@ -31,7 +31,7 @@ header{margin-bottom:40px;}
 .bb{color:#93c5fd;border:1px solid rgba(59,130,246,.3);background:rgba(59,130,246,.07);}
 h1{font-size:clamp(24px,4vw,40px);font-weight:700;letter-spacing:-.5px;line-height:1.1;}
 h1 em{font-style:normal;color:var(--teal2);}
-.sub{font-size:15px;color:var(--muted);margin-top:10px;line-height:1.65;max-width:640px;}
+.sub{font-size:15px;color:var(--muted);margin-top:10px;line-height:1.65;max-width:660px;}
 
 /* instr */
 .instr{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--teal);border-radius:10px;padding:18px 22px;margin-bottom:32px;}
@@ -46,12 +46,12 @@ h1 em{font-style:normal;color:var(--teal2);}
 .scenario p{font-size:13px;color:var(--muted);line-height:1.65;}
 
 /* main grid */
-.main{display:grid;grid-template-columns:220px 1fr;gap:22px;align-items:start;}
+.main{display:grid;grid-template-columns:230px 1fr;gap:22px;align-items:start;}
 
 /* bank */
-.bank{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;position:sticky;top:20px;}
+.bank{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;position:sticky;top:20px;max-height:calc(100vh - 40px);overflow-y:auto;}
 .btitle{font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:12px;}
-.bank-cards{display:flex;flex-direction:column;gap:8px;min-height:140px;}
+.bank-cards{display:flex;flex-direction:column;gap:7px;}
 
 /* card */
 .card{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:10px 12px;cursor:grab;user-select:none;
@@ -59,15 +59,15 @@ h1 em{font-style:normal;color:var(--teal2);}
 .card:active{cursor:grabbing;}
 .card.dragging{opacity:.3;transform:scale(.94);}
 .card.drag-ghost{opacity:1!important;transform:scale(1.04);box-shadow:0 10px 36px rgba(0,0,0,.5);pointer-events:none;}
-.ctype{font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;}
+.ccode{font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;}
 .cname{font-size:12px;font-weight:600;color:var(--white);line-height:1.3;}
-.cdesc{font-size:11px;color:var(--muted);line-height:1.45;margin-top:2px;}
+.cdesc{font-size:11px;color:var(--muted);line-height:1.4;margin-top:1px;}
 .card[data-type="estrategico"]{border-left:3px solid var(--blue);}
-.card[data-type="estrategico"] .ctype{color:#93c5fd;}
+.card[data-type="estrategico"] .ccode{color:#93c5fd;}
 .card[data-type="misional"]{border-left:3px solid var(--teal);}
-.card[data-type="misional"] .ctype{color:var(--teal2);}
+.card[data-type="misional"] .ccode{color:var(--teal2);}
 .card[data-type="apoyo"]{border-left:3px solid var(--purple);}
-.card[data-type="apoyo"] .ctype{color:#c4b5fd;}
+.card[data-type="apoyo"] .ccode{color:#c4b5fd;}
 
 /* board */
 .board{display:flex;flex-direction:column;gap:0;}
@@ -77,7 +77,7 @@ h1 em{font-style:normal;color:var(--teal2);}
 .le{background:linear-gradient(180deg,rgba(59,130,246,.07) 0%,var(--surface) 100%);border-color:rgba(59,130,246,.22);}
 .lm{background:linear-gradient(180deg,rgba(13,148,136,.08) 0%,var(--surface) 100%);border-color:rgba(13,148,136,.28);margin:-1px 0;position:relative;z-index:1;}
 .la{background:linear-gradient(180deg,var(--surface) 0%,rgba(139,92,246,.07) 100%);border-color:rgba(139,92,246,.22);}
-.lhead{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.lhead{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap;}
 .ldot{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
 .ds{background:var(--blue);box-shadow:0 0 7px rgba(59,130,246,.5);}
 .dm{background:var(--teal);box-shadow:0 0 7px rgba(13,148,136,.5);}
@@ -94,43 +94,41 @@ h1 em{font-style:normal;color:var(--teal2);}
 .va-down{bottom:0;border-top:8px solid rgba(13,148,136,.5);}
 .va-up{top:0;border-bottom:8px solid rgba(139,92,246,.5);}
 
-/* estrategico row */
-.erow{display:flex;gap:0;}
+/* estrategico row — 2 rows of 3 */
+.erow{display:flex;flex-direction:column;gap:10px;}
+.erow-line{display:flex;gap:10px;}
 .eslot{display:flex;flex-direction:column;align-items:center;flex:1;}
-.eslot+.eslot{margin-left:10px;}
 .darr{width:0;height:0;margin-top:5px;border-left:5px solid transparent;border-right:5px solid transparent;border-top:7px solid rgba(59,130,246,.45);}
 
-/* misional row */
-.mrow{display:flex;align-items:center;}
-.farr{flex-shrink:0;display:flex;align-items:center;color:rgba(13,148,136,.6);padding:0 5px;}
-.farr svg{width:18px;height:18px;}
-
-/* client node */
-.cnode{flex-shrink:0;width:84px;min-height:84px;border:1.5px dashed rgba(13,148,136,.3);border-radius:10px;
+/* misional row — scrollable on small screens */
+.mrow{display:flex;align-items:center;overflow-x:auto;padding-bottom:4px;}
+.farr{flex-shrink:0;display:flex;align-items:center;color:rgba(13,148,136,.6);padding:0 4px;}
+.farr svg{width:16px;height:16px;}
+.cnode{flex-shrink:0;width:80px;min-height:80px;border:1.5px dashed rgba(13,148,136,.3);border-radius:10px;
   background:rgba(13,148,136,.04);display:flex;flex-direction:column;align-items:center;
-  justify-content:center;gap:5px;text-align:center;padding:10px 7px;}
+  justify-content:center;gap:4px;text-align:center;padding:8px 6px;}
 .cnode svg{opacity:.65;}
-.clbl{font-size:11px;font-weight:600;color:var(--teal2);line-height:1.35;}
-.csub{font-size:10px;color:var(--dim);}
+.clbl{font-size:10px;font-weight:600;color:var(--teal2);line-height:1.3;}
+.csub{font-size:9px;color:var(--dim);}
 
-/* apoyo row */
-.arow{display:flex;gap:0;}
+/* apoyo row — 2 rows of 3 */
+.arow{display:flex;flex-direction:column;gap:10px;}
+.arow-line{display:flex;gap:10px;}
 .aslot{display:flex;flex-direction:column;align-items:center;flex:1;}
-.aslot+.aslot{margin-left:10px;}
 .uarr{width:0;height:0;margin-bottom:5px;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:7px solid rgba(139,92,246,.45);}
 
 /* dropzone */
-.dropzone{width:100%;min-height:84px;border:1.5px dashed var(--border);border-radius:8px;
+.dropzone{width:100%;min-height:80px;border:1.5px dashed var(--border);border-radius:8px;
   background:rgba(255,255,255,.01);display:flex;flex-direction:column;align-items:center;justify-content:center;
   transition:border-color .2s,background .2s;position:relative;overflow:hidden;}
 .dropzone.over{border-color:var(--teal);background:rgba(13,148,136,.08);}
 .dropzone.correct{border-color:var(--green);background:rgba(34,197,94,.07);}
 .dropzone.wrong{border-color:var(--red);background:rgba(239,68,68,.07);}
-.dropzone.correct::after{content:'✓';position:absolute;top:5px;right:7px;font-size:12px;font-weight:700;color:var(--green);}
-.dropzone.wrong::after{content:'✗';position:absolute;top:5px;right:7px;font-size:12px;font-weight:700;color:var(--red);}
+.dropzone.correct::after{content:'✓';position:absolute;top:4px;right:6px;font-size:11px;font-weight:700;color:var(--green);}
+.dropzone.wrong::after{content:'✗';position:absolute;top:4px;right:6px;font-size:11px;font-weight:700;color:var(--red);}
 .dzh{font-size:10px;color:var(--dim);font-family:var(--mono);text-align:center;padding:8px;pointer-events:none;}
 .dropzone .card{width:100%;border-radius:6px;}
-.mrow .dropzone{min-height:88px;}
+.mrow .dropzone{min-height:80px;min-width:130px;flex:1;}
 
 /* actions */
 .actions{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap;}
@@ -161,11 +159,15 @@ h1 em{font-style:normal;color:var(--teal2);}
 .ei{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.2);border-radius:8px;padding:9px 13px;font-size:12px;color:#fca5a5;line-height:1.5;}
 .ei strong{color:var(--white);}
 
-@media(max-width:680px){
+/* score bar */
+.score-detail{margin-top:14px;display:flex;gap:16px;flex-wrap:wrap;}
+.scat{font-size:12px;color:var(--muted);}
+.scat strong{color:var(--white);}
+
+@media(max-width:700px){
   .main{grid-template-columns:1fr;}
-  .bank{position:static;}
-  .mrow{flex-wrap:wrap;}
-  .erow,.arow{flex-wrap:wrap;gap:8px;}
+  .bank{position:static;max-height:none;}
+  .erow-line,.arow-line{flex-wrap:wrap;}
 }
 </style>
 </head>
@@ -173,25 +175,27 @@ h1 em{font-style:normal;color:var(--teal2);}
 <div class="wrapper">
 
 <header>
-  <div class="badges"><span class="badge bt">ISO 9001</span><span class="badge bb">Actividad en clase</span></div>
+  <div class="badges"><span class="badge bt">ISO 9001:2015</span><span class="badge bb">Actividad en clase</span></div>
   <h1>Construye el <em>Mapa de Procesos</em></h1>
-  <p class="sub">Arrastra cada proceso al nivel correcto. En los <strong style="color:var(--teal2)">Misionales</strong> hay un flujo con flechas — el orden importa.</p>
+  <p class="sub">Arrastra cada proceso al nivel correcto. Los <strong style="color:var(--teal2)">Misionales</strong> siguen un flujo secuencial — las flechas indican el orden.</p>
 </header>
 
 <div class="instr">
   <span class="ii">→</span>
-  <p><strong>Instrucciones:</strong> arrastra las tarjetas al nivel correcto del mapa. Los <strong>Estratégicos</strong> bajan directrices, los <strong>Misionales</strong> siguen un flujo secuencial (de izquierda a derecha), y los de <strong>Apoyo</strong> soportan hacia arriba sin orden entre ellos. Cuando termines, presiona <strong>Verificar</strong>.</p>
+  <p><strong>Instrucciones:</strong> arrastra las 18 tarjetas al nivel correcto del mapa.
+  Los <strong>Estratégicos</strong> dirigen desde arriba, los <strong>Misionales</strong> generan valor en secuencia (izq → der), los de <strong>Apoyo</strong> soportan desde abajo sin orden entre ellos.
+  Cuando termines, presiona <strong>Verificar</strong>.</p>
 </div>
 
 <div class="scenario">
   <div class="slbl">Escenario</div>
-  <h2>Clínica SaludTotal — SGC ISO 9001</h2>
-  <p>SaludTotal está construyendo su Mapa de Procesos para implementar ISO 9001. Tienes 9 procesos mezclados. Ubica cada uno en su nivel: los estratégicos dirigen desde arriba, los misionales generan valor al paciente en secuencia, y los de apoyo habilitan todo desde abajo.</p>
+  <h2>Clínica VidaSalud IPS — SGC ISO 9001:2015</h2>
+  <p>VidaSalud IPS está implementando su Sistema de Gestión de Calidad bajo ISO 9001:2015. Tienes 18 procesos mezclados — 6 estratégicos, 6 misionales y 6 de apoyo. Ubica cada uno en su nivel correcto dentro del mapa.</p>
 </div>
 
 <div class="main">
   <aside class="bank">
-    <div class="btitle">Procesos disponibles</div>
+    <div class="btitle">Procesos disponibles <span id="bank-count" style="color:var(--teal2);"></span></div>
     <div class="bank-cards" id="bank"></div>
   </aside>
 
@@ -207,11 +211,7 @@ h1 em{font-style:normal;color:var(--teal2);}
       <div class="erow" id="row-e"></div>
     </div>
 
-    <!-- connector down -->
-    <div class="vc">
-      <div class="vline vl-down"></div>
-      <div class="varrow va-down"></div>
-    </div>
+    <div class="vc"><div class="vline vl-down"></div><div class="varrow va-down"></div></div>
 
     <!-- MISIONALES -->
     <div class="level lm">
@@ -223,11 +223,7 @@ h1 em{font-style:normal;color:var(--teal2);}
       <div class="mrow" id="row-m"></div>
     </div>
 
-    <!-- connector up -->
-    <div class="vc">
-      <div class="vline vl-up"></div>
-      <div class="varrow va-up"></div>
-    </div>
+    <div class="vc"><div class="vline vl-up"></div><div class="varrow va-up"></div></div>
 
     <!-- APOYO -->
     <div class="level la">
@@ -252,207 +248,279 @@ h1 em{font-style:normal;color:var(--teal2);}
 
 <script>
 const CARDS = [
-  {id:'e1',type:'estrategico',name:'Planificación Estratégica',   desc:'Define misión, visión y objetivos de calidad de la clínica.'},
-  {id:'e2',type:'estrategico',name:'Gestión de Calidad ISO 9001', desc:'Establece el SGC, auditorías internas y mejora continua.'},
-  {id:'e3',type:'estrategico',name:'Revisión por la Dirección',   desc:'Evalúa el desempeño y toma decisiones de alto nivel.'},
-  {id:'m1',type:'misional',   name:'Admisión y Triaje',           desc:'Recibe, registra y clasifica a los pacientes según urgencia.'},
-  {id:'m2',type:'misional',   name:'Consulta y Diagnóstico',      desc:'Evaluación clínica, solicitud de exámenes y diagnóstico.'},
-  {id:'m3',type:'misional',   name:'Tratamiento y Alta',          desc:'Ejecución del tratamiento, seguimiento y egreso del paciente.'},
-  {id:'a1',type:'apoyo',      name:'Recursos Humanos',            desc:'Contratación, capacitación y bienestar del personal.'},
-  {id:'a2',type:'apoyo',      name:'Infraestructura y Equipos',   desc:'Mantenimiento de equipos médicos e instalaciones.'},
-  {id:'a3',type:'apoyo',      name:'Gestión Financiera',          desc:'Control presupuestal, facturación y tesorería.'},
+  // ESTRATÉGICOS
+  {id:'PE-01',type:'estrategico',name:'Planificación del SGC y Revisión por la Dirección',   desc:'Define política, objetivos de calidad y revisión periódica por alta dirección.'},
+  {id:'PE-02',type:'estrategico',name:'Análisis del Contexto y Partes Interesadas',          desc:'Identifica factores internos/externos y necesidades de partes interesadas.'},
+  {id:'PE-03',type:'estrategico',name:'Gestión de Riesgos y Oportunidades',                  desc:'Evalúa, prioriza y define planes de tratamiento de riesgos clínicos y de calidad.'},
+  {id:'PE-04',type:'estrategico',name:'Auditoría Interna del SGC',                           desc:'Verifica la conformidad y eficacia del SGC mediante auditorías planificadas.'},
+  {id:'PE-05',type:'estrategico',name:'Evaluación de Satisfacción del Paciente',             desc:'Mide la percepción del paciente sobre la atención y servicios recibidos.'},
+  {id:'PE-06',type:'estrategico',name:'No Conformidades y Acciones Correctivas',             desc:'Gestiona desviaciones, análisis de causa raíz y acciones de mejora continua.'},
+  // MISIONALES
+  {id:'PM-01',type:'misional',   name:'Admisión, Registro y Triaje',                         desc:'Recibe, identifica y clasifica al paciente según urgencia y tipo de atención.'},
+  {id:'PM-02',type:'misional',   name:'Consulta Médica y Diagnóstico',                       desc:'Evaluación clínica, anamnesis, solicitud de exámenes y formulación del diagnóstico.'},
+  {id:'PM-03',type:'misional',   name:'Ayudas Diagnósticas (Lab. e Imágenes)',               desc:'Procesamiento de exámenes de laboratorio, imagenología y entrega de resultados.'},
+  {id:'PM-04',type:'misional',   name:'Tratamiento, Hospitalización y Seguimiento',          desc:'Ejecución del plan terapéutico, monitoreo clínico y hospitalización si aplica.'},
+  {id:'PM-05',type:'misional',   name:'Urgencias y Atención de Emergencias',                 desc:'Atención inmediata de pacientes con riesgo vital, estabilización y derivación.'},
+  {id:'PM-06',type:'misional',   name:'Alta Médica y Gestión de Historia Clínica',           desc:'Egreso del paciente, instrucciones de alta y custodia de historia clínica.'},
+  // APOYO
+  {id:'PA-01',type:'apoyo',      name:'Gestión del Talento Humano y Formación',              desc:'Selección, contratación, competencias y capacitación del personal clínico y admin.'},
+  {id:'PA-02',type:'apoyo',      name:'Gestión de Infraestructura y Equipos Médicos',        desc:'Mantenimiento preventivo/correctivo de equipos, instalaciones y tecnología biomédica.'},
+  {id:'PA-03',type:'apoyo',      name:'Control de la Información Documentada',               desc:'Creación, actualización, control y distribución de documentos y registros del SGC.'},
+  {id:'PA-04',type:'apoyo',      name:'Gestión de Proveedores y Compras',                    desc:'Selección, evaluación y control de proveedores de insumos, medicamentos y servicios.'},
+  {id:'PA-05',type:'apoyo',      name:'Gestión Financiera y Facturación',                    desc:'Control presupuestal, facturación a EPS/pacientes y gestión de recaudo.'},
+  {id:'PA-06',type:'apoyo',      name:'Comunicación Interna y Toma de Conciencia',           desc:'Asegura que el personal conozca la política de calidad y su rol en el SGC.'},
 ];
-const ZONE_TYPE = {
-  'ez0':'estrategico','ez1':'estrategico','ez2':'estrategico',
-  'mz0':'misional',   'mz1':'misional',   'mz2':'misional',
-  'az0':'apoyo',      'az1':'apoyo',      'az2':'apoyo',
-};
 
-// ── BUILD ──
+const TOTAL = CARDS.length; // 18
+
+// Zone → expected type
+const ZONE_TYPE = {};
+for(let i=0;i<6;i++) ZONE_TYPE[`ez${i}`] = 'estrategico';
+for(let i=0;i<6;i++) ZONE_TYPE[`mz${i}`] = 'misional';
+for(let i=0;i<6;i++) ZONE_TYPE[`az${i}`] = 'apoyo';
+
+// ── BUILD ──────────────────────────────────────────────────────────────
 function dz(id) {
   const z = document.createElement('div');
-  z.className='dropzone'; z.dataset.zone=id;
-  z.innerHTML='<span class="dzh">Soltar aquí</span>';
-  z.addEventListener('dragover',e=>{e.preventDefault();z.classList.add('over');});
-  z.addEventListener('dragleave',()=>z.classList.remove('over'));
-  z.addEventListener('drop',e=>{e.preventDefault();z.classList.remove('over');dropInto(z);});
+  z.className = 'dropzone'; z.dataset.zone = id;
+  z.innerHTML = '<span class="dzh">Soltar aquí</span>';
+  z.addEventListener('dragover', e => { e.preventDefault(); z.classList.add('over'); });
+  z.addEventListener('dragleave', () => z.classList.remove('over'));
+  z.addEventListener('drop', e => { e.preventDefault(); z.classList.remove('over'); dropInto(z); });
   return z;
 }
 
 function buildEstrat() {
-  const row=document.getElementById('row-e');
-  for(let i=0;i<3;i++){
-    const w=document.createElement('div'); w.className='eslot';
-    if(i>0)w.style.marginLeft='10px';
-    w.appendChild(dz('ez'+i));
-    const a=document.createElement('div'); a.className='darr';
-    w.appendChild(a); row.appendChild(w);
-  }
+  // 2 rows of 3
+  const wrap = document.getElementById('row-e');
+  [0,3].forEach(offset => {
+    const line = document.createElement('div');
+    line.className = 'erow-line';
+    for(let i = 0; i < 3; i++) {
+      const slot = document.createElement('div');
+      slot.className = 'eslot';
+      slot.appendChild(dz('ez' + (offset + i)));
+      const arr = document.createElement('div');
+      arr.className = 'darr';
+      slot.appendChild(arr);
+      line.appendChild(slot);
+    }
+    wrap.appendChild(line);
+  });
 }
 
-function svgIcon(paths){
-  return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`;
-}
-function clientNode(svg,lbl,sub){
-  const n=document.createElement('div'); n.className='cnode';
-  n.innerHTML=`${svgIcon(svg)}<span class="clbl">${lbl}</span><span class="csub">${sub}</span>`;
-  return n;
-}
-function flowArrow(){
-  const f=document.createElement('div'); f.className='farr';
-  f.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h12M14 9l3 3-3 3"/></svg>`;
+function flowArrow() {
+  const f = document.createElement('div'); f.className = 'farr';
+  f.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h12M14 9l3 3-3 3"/></svg>`;
   return f;
+}
+function clientNode(svgPaths, lbl, sub) {
+  const n = document.createElement('div'); n.className = 'cnode';
+  n.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${svgPaths}</svg><span class="clbl">${lbl}</span><span class="csub">${sub}</span>`;
+  return n;
 }
 
 function buildMisional() {
-  const row=document.getElementById('row-m');
-  row.appendChild(clientNode(`<circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>`,'Paciente ingresa','entrada'));
-  for(let i=0;i<3;i++){
+  const row = document.getElementById('row-m');
+  row.appendChild(clientNode(`<circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>`, 'Paciente ingresa', 'entrada'));
+  for(let i = 0; i < 6; i++) {
     row.appendChild(flowArrow());
-    const z=dz('mz'+i); z.style.flex='1';
+    const z = dz('mz' + i);
     row.appendChild(z);
   }
   row.appendChild(flowArrow());
-  row.appendChild(clientNode(`<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>`,'Paciente atendido','salida'));
+  row.appendChild(clientNode(`<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>`, 'Paciente atendido', 'salida'));
 }
 
 function buildApoyo() {
-  const row=document.getElementById('row-a');
-  for(let i=0;i<3;i++){
-    const w=document.createElement('div'); w.className='aslot';
-    if(i>0)w.style.marginLeft='10px';
-    const a=document.createElement('div'); a.className='uarr';
-    w.appendChild(a); w.appendChild(dz('az'+i));
-    row.appendChild(w);
-  }
+  // 2 rows of 3
+  const wrap = document.getElementById('row-a');
+  [0,3].forEach(offset => {
+    const line = document.createElement('div');
+    line.className = 'arow-line';
+    for(let i = 0; i < 3; i++) {
+      const slot = document.createElement('div');
+      slot.className = 'aslot';
+      const arr = document.createElement('div');
+      arr.className = 'uarr';
+      slot.appendChild(arr);
+      slot.appendChild(dz('az' + (offset + i)));
+      line.appendChild(slot);
+    }
+    wrap.appendChild(line);
+  });
 }
 
-function makeCard(c){
-  const d=document.createElement('div');
-  d.className='card'; d.dataset.id=c.id; d.dataset.type=c.type; d.draggable=true;
-  d.innerHTML=`<span class="ctype">${c.type}</span><span class="cname">${c.name}</span><span class="cdesc">${c.desc}</span>`;
+function makeCard(c) {
+  const d = document.createElement('div');
+  d.className = 'card'; d.dataset.id = c.id; d.dataset.type = c.type; d.draggable = true;
+  const showCode = c.type !== 'misional';
+  d.innerHTML = (showCode ? `<span class="ccode">${c.id}</span>` : '') + `<span class="cname">${c.name}</span><span class="cdesc">${c.desc}</span>`;
   attachDrag(d); return d;
 }
 
-function buildBank(){
-  const b=document.getElementById('bank'); b.innerHTML='';
-  [...CARDS].sort(()=>Math.random()-.5).forEach(c=>b.appendChild(makeCard(c)));
+function buildBank() {
+  const b = document.getElementById('bank'); b.innerHTML = '';
+  [...CARDS].sort(() => Math.random() - .5).forEach(c => b.appendChild(makeCard(c)));
+  updateBankCount();
 }
 
-// ── DRAG ──
-let dragCard=null;
-function onDragStart(e){dragCard=e.currentTarget;setTimeout(()=>dragCard.classList.add('dragging'),0);e.dataTransfer.effectAllowed='move';}
-function onDragEnd(){if(dragCard)dragCard.classList.remove('dragging');}
-function attachDrag(el){
-  el.draggable=true;
-  el.addEventListener('dragstart',onDragStart);
-  el.addEventListener('dragend',onDragEnd);
-  el.addEventListener('touchstart',onTouchStart,{passive:false});
-  el.addEventListener('touchmove',onTouchMove,{passive:false});
-  el.addEventListener('touchend',onTouchEnd);
+function updateBankCount() {
+  const n = document.getElementById('bank').querySelectorAll('.card').length;
+  document.getElementById('bank-count').textContent = n > 0 ? `(${n})` : '';
 }
-document.getElementById('bank').addEventListener('dragover',e=>e.preventDefault());
-document.getElementById('bank').addEventListener('drop',e=>{e.preventDefault();returnToBank();});
 
-function dropInto(zone){
-  if(!dragCard)return;
-  const ex=zone.querySelector('.card');
-  if(ex){document.getElementById('bank').appendChild(ex);attachDrag(ex);}
-  const h=zone.querySelector('.dzh');if(h)h.style.display='none';
+// ── DRAG ──────────────────────────────────────────────────────────────
+let dragCard = null;
+
+function onDragStart(e) { dragCard = e.currentTarget; setTimeout(() => dragCard.classList.add('dragging'), 0); e.dataTransfer.effectAllowed = 'move'; }
+function onDragEnd() { if(dragCard) dragCard.classList.remove('dragging'); }
+function attachDrag(el) {
+  el.draggable = true;
+  el.addEventListener('dragstart', onDragStart);
+  el.addEventListener('dragend', onDragEnd);
+  el.addEventListener('touchstart', onTouchStart, {passive:false});
+  el.addEventListener('touchmove',  onTouchMove,  {passive:false});
+  el.addEventListener('touchend',   onTouchEnd);
+}
+
+document.getElementById('bank').addEventListener('dragover', e => e.preventDefault());
+document.getElementById('bank').addEventListener('drop', e => { e.preventDefault(); returnToBank(); });
+
+function dropInto(zone) {
+  if(!dragCard) return;
+  const ex = zone.querySelector('.card');
+  if(ex) { document.getElementById('bank').appendChild(ex); attachDrag(ex); }
+  const h = zone.querySelector('.dzh'); if(h) h.style.display = 'none';
   zone.appendChild(dragCard);
   dragCard.classList.remove('dragging');
-  clearResult(); dragCard=null;
+  clearResult(); dragCard = null;
+  updateBankCount();
 }
-function returnToBank(){
-  if(!dragCard)return;
+function returnToBank() {
+  if(!dragCard) return;
   document.getElementById('bank').appendChild(dragCard);
   dragCard.classList.remove('dragging');
-  clearResult(); dragCard=null;
+  clearResult(); dragCard = null;
+  updateBankCount();
 }
 
-// ── TOUCH ──
-let ghost=null,txo=0,tyo=0;
-function onTouchStart(e){
-  dragCard=e.currentTarget;
-  const r=dragCard.getBoundingClientRect(),t=e.touches[0];
-  txo=t.clientX-r.left;tyo=t.clientY-r.top;
-  ghost=dragCard.cloneNode(true);ghost.classList.add('drag-ghost');
-  ghost.style.cssText=`position:fixed;width:${r.width}px;left:${r.left}px;top:${r.top}px;z-index:9999;pointer-events:none;`;
-  document.body.appendChild(ghost);dragCard.classList.add('dragging');
+// ── TOUCH ──────────────────────────────────────────────────────────────
+let ghost = null, txo = 0, tyo = 0;
+function onTouchStart(e) {
+  dragCard = e.currentTarget;
+  const r = dragCard.getBoundingClientRect(), t = e.touches[0];
+  txo = t.clientX - r.left; tyo = t.clientY - r.top;
+  ghost = dragCard.cloneNode(true); ghost.classList.add('drag-ghost');
+  ghost.style.cssText = `position:fixed;width:${r.width}px;left:${r.left}px;top:${r.top}px;z-index:9999;pointer-events:none;`;
+  document.body.appendChild(ghost); dragCard.classList.add('dragging');
 }
-function onTouchMove(e){
-  e.preventDefault();if(!ghost)return;
-  const t=e.touches[0];
-  ghost.style.left=(t.clientX-txo)+'px';ghost.style.top=(t.clientY-tyo)+'px';
-  ghost.style.display='none';
-  const el=document.elementFromPoint(t.clientX,t.clientY);
-  ghost.style.display='';
-  document.querySelectorAll('.dropzone').forEach(z=>z.classList.remove('over'));
-  const zone=el&&el.closest('.dropzone');if(zone)zone.classList.add('over');
+function onTouchMove(e) {
+  e.preventDefault(); if(!ghost) return;
+  const t = e.touches[0];
+  ghost.style.left = (t.clientX - txo) + 'px';
+  ghost.style.top  = (t.clientY - tyo) + 'px';
+  ghost.style.display = 'none';
+  const el = document.elementFromPoint(t.clientX, t.clientY);
+  ghost.style.display = '';
+  document.querySelectorAll('.dropzone').forEach(z => z.classList.remove('over'));
+  const zone = el && el.closest('.dropzone');
+  if(zone) zone.classList.add('over');
 }
-function onTouchEnd(e){
-  if(!ghost||!dragCard)return;
-  ghost.remove();ghost=null;
-  const t=e.changedTouches[0];
-  const el=document.elementFromPoint(t.clientX,t.clientY);
-  const zone=el&&el.closest('.dropzone');
-  document.querySelectorAll('.dropzone').forEach(z=>z.classList.remove('over'));
-  zone?dropInto(zone):returnToBank();
+function onTouchEnd(e) {
+  if(!ghost || !dragCard) return;
+  ghost.remove(); ghost = null;
+  const t = e.changedTouches[0];
+  const el = document.elementFromPoint(t.clientX, t.clientY);
+  const zone = el && el.closest('.dropzone');
+  document.querySelectorAll('.dropzone').forEach(z => z.classList.remove('over'));
+  zone ? dropInto(zone) : returnToBank();
 }
 
-// ── VERIFY ──
-function verificar(){
-  document.querySelectorAll('.dropzone').forEach(z=>z.classList.remove('correct','wrong'));
-  let ok=0,total=0; const errs=[];
-  document.querySelectorAll('.dropzone').forEach(zone=>{
-    const card=zone.querySelector('.card');if(!card)return;
+// ── VERIFY ────────────────────────────────────────────────────────────
+function verificar() {
+  document.querySelectorAll('.dropzone').forEach(z => z.classList.remove('correct','wrong'));
+  let ok = 0, total = 0;
+  const errs = [];
+  const byType = {estrategico:0, misional:0, apoyo:0};
+  const okByType = {estrategico:0, misional:0, apoyo:0};
+
+  document.querySelectorAll('.dropzone').forEach(zone => {
+    const card = zone.querySelector('.card'); if(!card) return;
     total++;
-    if(card.dataset.type===ZONE_TYPE[zone.dataset.zone]){ok++;zone.classList.add('correct');}
-    else{
+    const exp = ZONE_TYPE[zone.dataset.zone];
+    byType[card.dataset.type]++;
+    if(card.dataset.type === exp) {
+      ok++; okByType[exp]++;
+      zone.classList.add('correct');
+    } else {
       zone.classList.add('wrong');
-      const c=CARDS.find(x=>x.id===card.dataset.id);
-      errs.push({name:c.name,placed:lbl(card.dataset.type),exp:lbl(ZONE_TYPE[zone.dataset.zone])});
+      const c = CARDS.find(x => x.id === card.dataset.id);
+      errs.push({name: c.name, code: c.id, placed: lbl(card.dataset.type), exp: lbl(exp)});
     }
   });
-  const rem=document.getElementById('bank').querySelectorAll('.card').length;
-  const state=ok===9?'perfect':ok>=6?'partial':'fail';
-  renderResult(state,ok,errs,rem);
-}
-function lbl(t){return t==='estrategico'?'Estratégico':t==='misional'?'Misional':'Apoyo';}
 
-function renderResult(state,ok,errs,rem){
-  const el=document.getElementById('result');
-  el.className=`result show ${state}`;
-  const T={perfect:'¡Perfecto! Mapa completo y correcto',partial:'Casi — revisa los errores',fail:'Vamos a repasar los niveles'};
-  const M={
-    perfect:'Ubicaste correctamente todos los procesos de SaludTotal. ¡Dominás la clasificación ISO 9001!',
-    partial:`<strong>${ok} de 9</strong> bien ubicados. Revisa los marcados en rojo.`,
-    fail:`Solo <strong>${ok} de 9</strong> correctos. Recuerda: <strong>Estratégicos</strong> dirigen (arriba), <strong>Misionales</strong> generan valor en secuencia (centro), <strong>Apoyo</strong> habilita (abajo).`,
+  const rem = document.getElementById('bank').querySelectorAll('.card').length;
+  const state = ok === TOTAL ? 'perfect' : ok >= 12 ? 'partial' : 'fail';
+  renderResult(state, ok, total, errs, rem, okByType);
+}
+
+function lbl(t) { return t==='estrategico'?'Estratégico':t==='misional'?'Misional':'Apoyo'; }
+
+function renderResult(state, ok, total, errs, rem, okByType) {
+  const el = document.getElementById('result');
+  el.className = `result show ${state}`;
+  const T = {
+    perfect: '¡Perfecto! Mapa de procesos completo y correcto',
+    partial:  'Casi — algunos procesos están en el nivel incorrecto',
+    fail:     'Vamos a repasar los niveles del mapa',
   };
-  const errHtml=errs.length?`<div class="errs">${errs.map(e=>`<div class="ei"><strong>${e.name}</strong> — pusiste en ${e.placed}, debía ir en <strong>${e.exp}</strong></div>`).join('')}</div>`:'';
-  const remHtml=rem>0?`<p style="margin-top:10px;color:var(--amber)"><strong style="color:var(--white)">${rem} proceso(s)</strong> sin ubicar aún.</p>`:'';
-  el.innerHTML=`<span class="rscore">${ok}/9</span><div class="rtitle">${T[state]}</div><div class="rbody">${M[state]}${errHtml}${remHtml}</div>`;
-  el.scrollIntoView({behavior:'smooth',block:'nearest'});
+  const M = {
+    perfect: `Ubicaste correctamente los ${TOTAL} procesos de VidaSalud IPS. ¡Dominas la clasificación del mapa de procesos ISO 9001!`,
+    partial:  `<strong>${ok} de ${TOTAL}</strong> procesos bien ubicados. Revisa los marcados en rojo.`,
+    fail:     `<strong>${ok} de ${TOTAL}</strong> correctos. Recuerda: <strong>Estratégicos</strong> dirigen (arriba), <strong>Misionales</strong> generan valor en secuencia (centro), <strong>Apoyo</strong> habilita (abajo).`,
+  };
+
+  const detailHtml = `<div class="score-detail">
+    <span class="scat">Estratégicos: <strong>${okByType.estrategico}/6</strong></span>
+    <span class="scat">Misionales: <strong>${okByType.misional}/6</strong></span>
+    <span class="scat">Apoyo: <strong>${okByType.apoyo}/6</strong></span>
+  </div>`;
+
+  const errHtml = errs.length
+    ? `<div class="errs">${errs.map(e => `<div class="ei"><strong>${e.code} — ${e.name}</strong><br>Pusiste en ${e.placed}, debía ir en <strong>${e.exp}</strong></div>`).join('')}</div>`
+    : '';
+
+  const remHtml = rem > 0
+    ? `<p style="margin-top:10px;color:var(--amber)"><strong style="color:var(--white)">${rem} proceso(s)</strong> aún sin ubicar en el mapa.</p>`
+    : '';
+
+  el.innerHTML = `<span class="rscore">${ok}/${TOTAL}</span><div class="rtitle">${T[state]}</div><div class="rbody">${M[state]}${detailHtml}${errHtml}${remHtml}</div>`;
+  el.scrollIntoView({behavior:'smooth', block:'nearest'});
 }
 
-function clearResult(){
-  const el=document.getElementById('result');el.className='result';el.innerHTML='';
-  document.querySelectorAll('.dropzone').forEach(z=>z.classList.remove('correct','wrong'));
+function clearResult() {
+  const el = document.getElementById('result'); el.className = 'result'; el.innerHTML = '';
+  document.querySelectorAll('.dropzone').forEach(z => z.classList.remove('correct','wrong'));
 }
 
-function resetAll(){
-  document.querySelectorAll('.dropzone .card').forEach(c=>{document.getElementById('bank').appendChild(c);attachDrag(c);});
-  document.querySelectorAll('.dropzone').forEach(z=>{
+function resetAll() {
+  document.querySelectorAll('.dropzone .card').forEach(c => {
+    document.getElementById('bank').appendChild(c); attachDrag(c);
+  });
+  document.querySelectorAll('.dropzone').forEach(z => {
     z.classList.remove('correct','wrong','over');
-    const h=z.querySelector('.dzh');
-    if(h)h.style.display='';
-    else{const n=document.createElement('span');n.className='dzh';n.textContent='Soltar aquí';z.appendChild(n);}
+    const h = z.querySelector('.dzh');
+    if(h) h.style.display = '';
+    else { const n = document.createElement('span'); n.className='dzh'; n.textContent='Soltar aquí'; z.appendChild(n); }
   });
   clearResult();
-  const b=document.getElementById('bank');
-  [...b.querySelectorAll('.card')].sort(()=>Math.random()-.5).forEach(c=>b.appendChild(c));
+  const b = document.getElementById('bank');
+  [...b.querySelectorAll('.card')].sort(() => Math.random() - .5).forEach(c => b.appendChild(c));
+  updateBankCount();
 }
 
+// ── INIT ──────────────────────────────────────────────────────────────
 buildEstrat();
 buildMisional();
 buildApoyo();
